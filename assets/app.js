@@ -252,18 +252,30 @@
   const lightboxImg = find('#lightbox-img');
   const lightboxTitle = find('#lightbox-title');
   const lightboxClose = find('#lightbox-close');
-  if (lightbox && lightbox.showModal) {
-    all('[data-cert]').forEach(link => link.addEventListener('click', event => {
-      event.preventDefault();
-      const label = link.querySelector('.cert-label');
-      lightboxImg.src = link.getAttribute('href');
+  let lastCertTrigger = null;
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+    if (lastCertTrigger) lastCertTrigger.focus();
+  }
+  if (lightbox) {
+    all('[data-cert]').forEach(btn => btn.addEventListener('click', () => {
+      const label = btn.querySelector('.cert-label');
+      lastCertTrigger = btn;
+      lightboxImg.src = btn.dataset.cert;
       lightboxImg.alt = label ? label.textContent : '';
       lightboxTitle.textContent = label ? label.textContent : '';
-      lightbox.showModal();
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      lightboxClose.focus();
     }));
-    lightboxClose.addEventListener('click', () => lightbox.close());
+    lightboxClose.addEventListener('click', closeLightbox);
     lightbox.addEventListener('click', event => {
-      if (event.target === lightbox) lightbox.close();
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !lightbox.hidden) closeLightbox();
     });
   }
 
