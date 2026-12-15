@@ -55,10 +55,6 @@
         <circle cx="12" cy="4.5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/>
         <path d="M12 7v4M5 15.5V11h14v4.5"/>
       </g>
-      <g id="i-data">
-        <ellipse cx="12" cy="5" rx="8" ry="3"/>
-        <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>
-      </g>
       <path id="i-rtl" d="m7 6-5 6 5 6m10-12 5 6-5 6m-3-15-4 18"/>
       <path id="i-fir" d="M2 10v4m4-8v12m4-15v18m4-14v10m4-8v6m4-4v2"/>
       <path id="i-up" d="M12 20V4m-7 7 7-7 7 7"/>
@@ -92,7 +88,7 @@
         <h1 id="identity"><span data-i18n="name">苏麟翔</span><span class="roman" lang="en">Linxiang Su</span></h1>
         <div class="status">
           <span class="dot" aria-hidden="true"></span>
-          <span data-i18n="status">SJTU IC · 贺光辉教授课题组保研准硕士 · 芯片流片工程在研 (预计 2027.03 交付)</span>
+          <span data-i18n="status">SJTU IC · 贺光辉教授课题组保研准硕士 · 导师指导下独立负责芯片流片（预计 2027.03 交付）</span>
         </div>
         <div class="bio">
           <p data-i18n="bioStudy">我是上海交通大学集成电路学院大四学生，专注于<strong>电路仿真与硬件验证</strong>。</p>
@@ -198,7 +194,7 @@
           <dd>3.87 <small>/ 4.3</small></dd>
         </div>
         <div>
-          <dt data-i18n="delivery">芯片流片工程预计交付</dt>
+          <dt data-i18n="delivery">独立负责芯片流片 · 预计交付</dt>
           <dd>2027.03</dd>
         </div>
         <div class="prize">
@@ -227,11 +223,11 @@
         <article class="panel project featured" data-topics="hardware verify">
           <div class="picto"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chip"></use></svg></div>
           <div class="feature-heading">
-            <h3 data-i18n="chip">贺光辉教授课题组芯片流片工程实践</h3>
-            <span class="badge" data-i18n="ongoing">在研</span>
+            <h3 data-i18n="chip">贺光辉教授课题组芯片流片项目（独立负责）</h3>
+            <span class="badge" data-i18n="ongoing">在研 · 独立负责</span>
           </div>
           <span class="meta" data-i18n="chipDate">2026.09 – 至今</span>
-          <p data-i18n="chipSummary">目前在贺光辉教授课题组参与芯片流片工程实践（预计 <strong>2027 年 3 月</strong>交付），持续打磨严谨的硬件验证与工程闭环方法论。</p>
+          <p data-i18n="chipSummary">在贺光辉教授指导下<strong>由我一人独立负责</strong>该芯片流片工程推进（预计 <strong>2027 年 3 月</strong>交付），统筹仿真验证到交付闭环，并将严格的硬件签核思维沉淀为 AI 自动化验证方法论。</p>
         </article>
 
 
@@ -261,19 +257,6 @@
             <li data-i18n="sat3">困难实例中，全扫描 BCP 占 Python 累计运行时间的 <strong>89%–93%</strong>。实现统一的双监视文字（2WL）后端，用 pycosat 和小公式穷举交叉验真。</li>
           </ul>
           <div class="tags"><span>Python</span><span>CDCL</span><span>2WL</span><span>pycosat</span><span>Profiling</span></div>
-        </article>
-
-        <article class="panel project" data-topics="ai">
-          <div class="project-top">
-            <div class="picto"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-data"></use></svg></div>
-            <span class="meta">2026</span>
-          </div>
-          <h3 data-i18n="kb">EETOP 工程经验蒸馏与结构化知识库</h3>
-          <ul>
-            <li data-i18n="kb1">在 <code>eetop_analog_ic_kb</code> 中，用轻量模型批量提取经验卡，强模型抽检纠错。</li>
-            <li data-i18n="kb2">校验 <code>cards.jsonl</code> 结构和来源，生成调参、学习、职业科研<strong>三类笔记</strong>。不归档原帖全文。</li>
-          </ul>
-          <div class="tags"><span>Python</span><span>MiMo</span><span>Codex</span><span>JSONL</span></div>
         </article>
 
         <article class="panel project" data-topics="verify hardware">
@@ -368,8 +351,8 @@
           <h3 data-i18n="tools">技术栈</h3>
           <dl>
             <div>
-              <dt data-i18n="stack1">AI 与数据工程</dt>
-              <dd data-i18n="stack1Details">Python · Paramiko · Codex · MiMo · 多模型蒸馏 · JSONL 结构与来源校验</dd>
+              <dt data-i18n="stack1">AI 与自动化工程</dt>
+              <dd data-i18n="stack1Details">Python · Paramiko · Codex · 本地验证 Harness · 自动化回归脚本与实验日志校验</dd>
             </div>
             <div>
               <dt data-i18n="stack2">仿真与验证</dt>
