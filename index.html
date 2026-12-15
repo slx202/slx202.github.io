@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="苏麟翔，上海交通大学集成电路学院。模拟 IC 仿真、SAT 求解、硬件验证与 Agent 长程任务数据。">
+  <title data-i18n="title">苏麟翔 | 集成电路与 Agent 验证</title>
+  <link rel="canonical" href="https://slx202.github.io">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231D3557'%3E%3Cpath d='M12 1 23 6.5 12 12 1 6.5ZM1 10l11 5.5L23 10v3L12 18.5 1 13Zm0 5.5L12 21l11-5.5v2.6L12 23.6 1 18.1Z'/%3E%3C/svg%3E">
+  <script>
+    try {
+      if (localStorage.getItem('slx.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch { /* Use the light theme if storage is unavailable. */ }
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <defs>
+      <g id="i-mark" fill="currentColor" stroke="none">
+        <path d="M12 1 23 6.5 12 12 1 6.5Z"/>
+        <path d="m1 10 11 5.5L23 10v3L12 18.5 1 13Zm0 5.5L12 21l11-5.5v2.6L12 23.6 1 18.1Z"/>
+      </g>
+      <path id="i-moon" d="M21 13.4A9.1 9.1 0 0 1 10.6 3 9.1 9.1 0 1 0 21 13.4Z"/>
+      <g id="i-sun">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/>
+      </g>
+      <path id="i-print" d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM18 11h.1"/>
+      <path id="i-menu" d="M3 6h18M3 12h18M3 18h18"/>
+      <path id="i-close" d="m5 5 14 14M19 5 5 19"/>
+      <path id="i-github" stroke="none" fill="currentColor" d="M12 1.2A11 11 0 0 0 8.52 22.64c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.7-1.3-3.7-1.3-.5-1.28-1.23-1.62-1.23-1.62-1-.69.08-.68.08-.68 1.11.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.39-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.03 1.13a10.51 10.51 0 0 1 5.5 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.02.75 2.06v3.01c0 .3.2.64.76.53A11 11 0 0 0 12 1.2Z"/>
+      <g id="i-mail">
+        <rect x="2" y="4.5" width="20" height="15" rx="2"/>
+        <path d="m2.5 6 9.5 7 9.5-7"/>
+      </g>
+      <g id="i-copy">
+        <rect x="8" y="8" width="13" height="13" rx="2"/>
+        <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>
+      </g>
+      <path id="i-check" d="m4 12 5 5L20 6"/>
+      <path id="i-arrow" d="M6 18 18 6M6 6h12v12"/>
+      <g id="i-pin">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+        <circle cx="12" cy="10" r="2.8"/>
+      </g>
+      <path id="i-award" d="M6 3h12v4c0 5-2.2 8-6 8s-6-3-6-8ZM6 5H2c0 4 1.7 7 5.4 7M18 5h4c0 4-1.7 7-5.4 7M12 15v4m-4 2h8m-6 0 2-2 2 2"/>
+      <g id="i-chip">
+        <rect x="4.5" y="4.5" width="15" height="15" rx="2"/>
+        <path d="M8.5 8.5h7v7h-7zM8 2v2m4-2v2m4-2v2M8 20v2m4-2v2m4-2v2M2 8h2m-2 4h2m-2 4h2M20 8h2m-2 4h2m-2 4h2"/>
+      </g>
+      <path id="i-wave" d="M2 13h4l3-10 5 18 3.5-12 2 4H22"/>
+      <g id="i-graph">
+        <circle cx="12" cy="4.5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/>
+        <path d="M12 7v4M5 15.5V11h14v4.5"/>
+      </g>
+      <g id="i-data">
+        <ellipse cx="12" cy="5" rx="8" ry="3"/>
+        <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>
+      </g>
+      <path id="i-rtl" d="m7 6-5 6 5 6m10-12 5 6-5 6m-3-15-4 18"/>
+      <path id="i-fir" d="M2 10v4m4-8v12m4-15v18m4-14v10m4-8v6m4-4v2"/>
+      <path id="i-up" d="M12 20V4m-7 7 7-7 7 7"/>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#about" data-i18n="skip">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="brand" href="#about"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mark"></use></svg><span data-i18n="name">苏麟翔</span></a>
+      <nav id="navigation" aria-label="章节导航" data-label="nav">
+        <a href="#about" data-i18n="about" aria-current="location">关于</a>
+        <a href="#projects" data-i18n="projects">在研与项目</a>
+        <a href="#honors" data-i18n="honors">竞赛荣誉</a>
+        <a href="#education" data-i18n="education">教育与技能</a>
+        <a href="#focus" data-i18n="focus">开源方向</a>
+      </nav>
+      <div class="tools interactive">
+        <button type="button" id="language" data-label="language" aria-label="切换到英文" lang="en">EN</button>
+        <span class="divider"></span>
+        <button type="button" id="theme" aria-pressed="false" aria-label="深色模式" data-label="theme"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-moon"></use></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sun"></use></svg></button>
+        <button type="button" id="print"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-print"></use></svg><span data-i18n="print">打印简历</span></button>
+        <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" data-label="menu" aria-label="导航菜单"><svg class="icon open-menu" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"></use></svg><svg class="icon close-menu" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"></use></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="about" aria-labelledby="identity">
+      <div class="hero">
+        <h1 id="identity"><span data-i18n="name">苏麟翔</span><span class="roman" lang="en">Linxiang Su</span></h1>
+        <div class="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span data-i18n="status">SJTU IC · 贺光辉教授课题组保研准硕士 · 芯片流片工程在研 (预计 2027.03 交付)</span>
+        </div>
+        <div class="bio">
+          <p data-i18n="bioStudy">我是上海交通大学集成电路学院大四学生，专注于<strong>电路仿真与硬件验证</strong>。</p>
+          <p data-i18n="bioWork">在模拟 IC 和 SAT 求解实验中，我把容易漏掉的约束和失败案例写进<strong>本地验证 Harness</strong>，检查每次改动是否真的有效。</p>
+          <p data-i18n="bioGoal">我正在探索如何将这些工程现场变成<strong>可回放的 Agent 长程任务</strong>，让每一步决策都有证据可查。</p>
+        </div>
+        <div class="contacts">
+          <a href="https://github.com/slx202" class="github"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"></use></svg><span>GitHub<span class="on-paper">.com/slx202</span></span><svg class="icon outbound" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></a>
+          <span class="email">
+            <a href="mailto:2273035560@qq.com" id="email"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"></use></svg><span>2273035560@qq.com</span></a>
+            <button id="copy" type="button" class="interactive" data-label="copy" aria-label="复制邮箱地址"><svg class="icon copy-default" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"></use></svg><svg class="icon copy-ok" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></button>
+          </span>
+          <!-- ModelScope 个人主页预留。填入真实的公开主页地址后，去掉下一行的注释即可。 -->
+          <!-- <a href="MODELSCOPE_PROFILE_URL">ModelScope</a> -->
+          <span class="place"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"></use></svg><span data-i18n="place">中国 · 上海</span></span>
+          <a href="https://slx202.github.io" class="on-paper">slx202.github.io</a>
+        </div>
+
+
+        <!-- Decorative line art. All geometry is illustrative. -->
+        <svg class="figure" viewBox="0 0 440 344" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+          <defs>
+            <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse" x="3" y="3">
+              <circle cx="1" cy="1" r=".85" fill="currentColor" stroke="none"/>
+            </pattern>
+            <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+              <path d="M0 0V4" stroke-width="1.5"/>
+            </pattern>
+            <pattern id="pins" width="7" height="7" patternUnits="userSpaceOnUse">
+              <circle cx="3.5" cy="3.5" r="1.35" fill="currentColor" stroke="none"/>
+            </pattern>
+            <path id="cross" d="M-5 0H5M0-5V5"/>
+            <path id="pin" d="m0 0 5 2.5v9l-6 3-5-2.5 6-3Z" fill="var(--metal)" stroke-width="1.25"/>
+            <g id="bank"><use href="#pin"/><use href="#pin" x="10" y="5"/><use href="#pin" x="20" y="10"/><use href="#pin" x="30" y="15"/><use href="#pin" x="40" y="20"/></g>
+            <g id="line">
+              <use href="#bank"/><use href="#bank" x="50" y="25"/><use href="#bank" x="100" y="50"/>
+            </g>
+            <g id="leads" stroke-width="1.1">
+              <path d="M-68 72v-8l11-11V31m-4 41V63l9-9V37m-2 35V62l7-7V37m0 35V62l5-5V37m2 35V37m7 35V53l-3-3V31m10 41V53l-5-5V31m12 41V59l6-6V35m1 37V60l4-4V37m3 35V41m7 31V37m7 35V53l5-5V32m2 40V59l8-8V37m-1 35V60l9-9V37m-2 35V61l11-11V37m-4 35V58l12-12V37m-5 35V62h10V48l11-11m-14 35v-5h10V55l6-6"/>
+              <path d="M-72 73H72" stroke-dasharray="3 4" stroke-width="4"/>
+              <circle cx="65" cy="65" r="3"/>
+            </g>
+            <g id="block">
+              <path d="M5 5H38V37H5ZM42 5H56V37H42ZM5 41H56V55H5Z"/>
+              <path d="M9 9H34V33H9ZM46 9H52V33H46ZM9 45H31V51H9Z" fill="url(#hatch)"/>
+              <path d="M36 45H52M36 48H52M36 51H48"/>
+            </g>
+            <g id="guides" stroke-width=".9">
+              <path d="M16 172H426M220 4V340M22 114l396 198M22 312l396-198M27 193l386-193M27 0l386 193" stroke-dasharray="3 5"/>
+              <use href="#cross" x="38" y="32"/><use href="#cross" x="402" y="32"/>
+              <use href="#cross" x="38" y="312"/><use href="#cross" x="402" y="312"/>
+            </g>
+          </defs>
+          <path fill="url(#dots)" stroke="none" opacity=".22" d="M6 4H434V340H6Z"/>
+          <use href="#guides" opacity=".38"/>
+          <g opacity=".6" stroke-dasharray="4 4">
+            <path d="M54 121V215M386 121V215M68 92V162M372 92V162M88 56V180M352 56V180"/>
+          </g>
+
+          <g stroke-width="1.35">
+            <path d="m54 213 166 83 166-83v10l-166 83-166-83Z" fill="var(--edge)"/>
+            <path d="m54 218 166 83 166-83" stroke="var(--surface)"/>
+            <use href="#line" transform="translate(64 223)"/>
+            <use href="#line" transform="translate(376 223) scale(-1 1)"/>
+            <g transform="matrix(1 .5 -1 .5 220 213)">
+              <rect x="-83" y="-83" width="166" height="166" fill="var(--metal)"/>
+              <rect x="-78" y="-78" width="156" height="156" fill="url(#pins)"/>
+              <rect x="-61" y="-61" width="122" height="122" fill="var(--plate)"/>
+              <rect x="-55" y="-55" width="110" height="110" fill="url(#hatch)" opacity=".75"/>
+            </g>
+
+            <path d="m68 157 152 76 152-76v6l-152 76-152-76Z" fill="var(--edge)"/>
+            <g transform="matrix(1 .5 -1 .5 220 157)">
+              <rect x="-76" y="-76" width="152" height="152" fill="var(--surface)"/>
+              <use href="#leads"/><use href="#leads" transform="rotate(90)"/>
+              <use href="#leads" transform="rotate(180)"/><use href="#leads" transform="rotate(270)"/>
+              <rect x="-40" y="-40" width="80" height="80" fill="var(--metal)"/>
+              <rect x="-34" y="-34" width="68" height="68" fill="url(#pins)"/>
+            </g>
+
+            <path d="m88 96 132 66 132-66v10l-132 66-132-66Z" fill="var(--edge)"/>
+            <path d="m88 101 132 66 132-66" stroke="var(--metal)" stroke-width="1"/>
+            <g transform="matrix(1 .5 -1 .5 220 96)">
+              <rect x="-66" y="-66" width="132" height="132" fill="var(--plate)"/>
+              <rect x="-61" y="-61" width="122" height="122" fill="var(--surface)"/>
+              <use href="#block"/><use href="#block" transform="rotate(90)"/>
+              <use href="#block" transform="rotate(180)"/><use href="#block" transform="rotate(270)"/>
+              <path d="M-60 0H60M0-60V60" stroke-width="2.5"/>
+              <rect x="-22" y="-22" width="44" height="44" fill="var(--surface)"/>
+              <rect x="-18" y="-18" width="36" height="36" fill="var(--edge)"/>
+              <path d="M-12-12H12V12H-12Z" stroke="var(--metal)" stroke-width=".9"/>
+            </g>
+          </g>
+          <g stroke-dasharray="3 4" opacity=".72">
+            <path d="M88 106V225M352 106V225M220 172V320M68 163V225M372 163V225"/>
+          </g>
+        </svg>
+      </div>
+
+      <dl class="facts panel">
+        <div>
+          <dt data-i18n="gpa">GPA · 核心学积分 90.02（15/78）</dt>
+          <dd>3.87 <small>/ 4.3</small></dd>
+        </div>
+        <div>
+          <dt data-i18n="delivery">芯片流片工程预计交付</dt>
+          <dd>2027.03</dd>
+        </div>
+        <div class="prize">
+          <dt data-i18n="cup">2026 芯原杯 · 南京站</dt>
+          <dd><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-award"></use></svg><span data-i18n="prize">一等奖 + AI“芯”锐奖</span></dd>
+        </div>
+        <div>
+          <dt data-i18n="vectors">23,232 组 FP16/BF16 混合向量</dt>
+          <dd>0 <small>Mismatch</small></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title"><span class="section-no" aria-hidden="true">01</span><span data-i18n="projects">在研与项目</span></h2>
+        <div class="filters interactive" role="group" data-label="filters" aria-label="按方向筛选项目">
+          <button type="button" data-filter="all" aria-pressed="true" data-i18n="all">全部</button>
+          <button type="button" data-filter="ai" aria-pressed="false">AI &amp; Harness</button>
+          <button type="button" data-filter="verify" aria-pressed="false" data-i18n="verification">仿真与验证</button>
+          <button type="button" data-filter="hardware" aria-pressed="false" data-i18n="hardware">芯片与硬件</button>
+        </div>
+        <span class="sr-only" role="status" id="filter-count"></span>
+      </div>
+      <div class="projects">
+        <article class="panel project featured" data-topics="hardware verify">
+          <div class="picto"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chip"></use></svg></div>
+          <div class="feature-heading">
+            <h3 data-i18n="chip">贺光辉教授课题组芯片流片工程实践</h3>
+            <span class="badge" data-i18n="ongoing">在研</span>
+          </div>
+          <span class="meta" data-i18n="chipDate">2026.09 – 至今</span>
+          <p data-i18n="chipSummary">目前在贺光辉教授课题组参与芯片流片工程实践（预计 <strong>2027 年 3 月</strong>交付），持续打磨严谨的硬件验证与工程闭环方法论。</p>
+        </article>
+
+
+        <article class="panel project major" data-topics="ai verify">
+          <div class="project-top">
+            <div class="picto"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wave"></use></svg></div>
+            <span class="meta" data-i18n="analogDate">2026.03 – 至今</span>
+          </div>
+          <h3 data-i18n="analog">AI 辅助模拟 IC 仿真闭环与本地验证 Harness</h3>
+          <ul>
+            <li data-i18n="analog1">串联 Codex、Python/Paramiko 与 Spectre，自动提取可跨库复用的 gm/ID 查找表，优化固定拓扑的前仿参数并定位最差 PVT 角。</li>
+            <li data-i18n="analog2"><strong>拦截“伪通过”</strong>。固定网表与测试平台，把参数边界、隐含约束、指标解析和失败案例写入回归检查，识别指标变好却无法工作的电路。</li>
+            <li data-i18n="analog3">用 AI 辅助解释 DRC/LVS 报错、重绘 Cadence 数据。<strong>拓扑选择、原理图语义和最终版图签核由人负责。</strong></li>
+          </ul>
+          <div class="tags"><span>Codex</span><span>Python</span><span>Paramiko</span><span>Spectre</span><span>gm/ID</span><span>PVT</span></div>
+        </article>
+
+        <article class="panel project major" data-topics="ai verify">
+          <div class="project-top">
+            <div class="picto"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-graph"></use></svg></div>
+            <span class="meta" data-i18n="satDate">2026.08 – 至今</span>
+          </div>
+          <h3 data-i18n="sat">SAT 求解器变量选择启发式与 2WL 离散仿真实验台</h3>
+          <ul>
+            <li data-i18n="sat1">在老师和学长指导下搭建可复现的 CDCL 实验台，比较 <strong>5 类</strong>分支启发式，考察 Bank 数量、评分位宽和变量映射的影响。</li>
+            <li data-i18n="sat2"><strong>留出集推翻开发集结论</strong>。双 Bank 锦标赛策略（two-bank tournament）通过开发测试，却在 <code>application19</code> 上退化，因此放弃该方案。</li>
+            <li data-i18n="sat3">困难实例中，全扫描 BCP 占 Python 累计运行时间的 <strong>89%–93%</strong>。实现统一的双监视文字（2WL）后端，用 pycosat 和小公式穷举交叉验真。</li>
+          </ul>
+          <div class="tags"><span>Python</span><span>CDCL</span><span>2WL</span><span>pycosat</span><span>Profiling</span></div>
+        </article>
+
+        <article class="panel project" data-topics="ai">
+          <div class="project-top">
+            <div class="picto"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-data"></use></svg></div>
+            <span class="meta">2026</span>
+          </div>
+          <h3 data-i18n="kb">EETOP 工程经验蒸馏与结构化知识库</h3>
+          <ul>
+            <li data-i18n="kb1">在 <code>eetop_analog_ic_kb</code> 中，用轻量模型批量提取经验卡，强模型抽检纠错。</li>
+            <li data-i18n="kb2">校验 <code>cards.jsonl</code> 结构和来源，生成调参、学习、职业科研<strong>三类笔记</strong>。不归档原帖全文。</li>
+          </ul>
+          <div class="tags"><span>Python</span><span>MiMo</span><span>Codex</span><span>JSONL</span></div>
+        </article>
+
+        <article class="panel project" data-topics="verify hardware">
+          <div class="project-top">
+            <div class="picto"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-rtl"></use></svg></div>
+            <span class="meta" data-i18n="floatDate">VLSI / EDA 课程项目</span>
+          </div>
+          <h3 data-i18n="float">FP16/BF16 双模式浮点乘法器 · RTL → GDS</h3>
+          <ul>
+            <li data-i18n="float1">双数据通路并行，按模式选择输出。<strong>23,232</strong> 组混合向量零失配，<strong>207,074</strong> 例独立 BF16 参考测试通过。</li>
+            <li data-i18n="float2">完成综合与布局布线。建立/保持时间违例、实际 DRV 和供电开短路均为 <strong>0</strong>。仍有少量 M2 间距与 VDD/VSS 悬空连接问题。</li>
+          </ul>
+          <div class="tags"><span>Verilog</span><span>Design Compiler</span><span>Innovus</span></div>
+        </article>
+
+        <article class="panel project" data-topics="verify hardware">
+          <div class="project-top">
+            <div class="picto"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-fir"></use></svg></div>
+            <span class="meta" data-i18n="fpgaDate">集成电路竞赛 · 数字侧</span>
+          </div>
+          <h3 data-i18n="fpga">128× 插值滤波数字链路与 FPGA 实现</h3>
+          <ul>
+            <li data-i18n="fpga1">七级 2× 半带 FIR 级联，将 44.1 kHz 提升至 5.6448 MHz。ModelSim 与定点参考向量的最大误差为 <strong>0 LSB</strong>。</li>
+            <li data-i18n="fpga2">Stage 5A 的 LUT 用量从 21,443 降至 14,610（<strong>−31.87%</strong>）。在 XC7A35T 上完成实现，生成 50 MHz 和 20 MHz 两版比特流。</li>
+          </ul>
+          <div class="tags"><span>SystemVerilog</span><span>ModelSim</span><span>Vivado</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="honors" aria-labelledby="honors-title">
+      <div class="section-heading">
+        <h2 id="honors-title"><span class="section-no" aria-hidden="true">02</span><span data-i18n="honors">竞赛荣誉</span></h2>
+      </div>
+      <div class="awards panel">
+        <article class="award-row">
+          <time datetime="2026-06" class="meta">2026.06</time>
+          <div>
+            <div class="award-heading">
+              <h3 data-i18n="contest1">“芯原杯”电路设计大赛（南京站）</h3>
+              <strong class="distinction"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-award"></use></svg><span data-i18n="winner">一等奖 · AI“芯”锐奖</span></strong>
+            </div>
+            <p data-i18n="ldo1">团队在 FD-SOI 22 nm 工艺下设计了带温度补偿的无片外电容 LDO。PVT 最差输出电压精度为 <strong>0.029%</strong>，PSRR @ 1 kHz / 10 MHz 最差 <strong>−67.88 / −25.33 dB</strong>，最小相位裕度 <strong>54.14°</strong>，5 mA → 25 mA 负载阶跃最大偏差 <strong>7.5 mV</strong>。</p>
+            <p data-i18n="role1">我引入 AI 辅助流程，负责前期调研、器件扫描与 gm/ID 提取脚本、数据整理绘图和答辩展示。高年级队友主导关键电路收敛与签核。</p>
+          </div>
+        </article>
+        <article class="award-row">
+          <time datetime="2026" class="meta">2026</time>
+          <div>
+            <div class="award-heading">
+              <h3 data-i18n="contest2">全国大学生集成电路创新创业大赛“青软晶尊杯”</h3>
+              <strong data-i18n="region">华东赛区三等奖</strong>
+            </div>
+            <p data-i18n="role2">参与 3.3 V → 1.8 V LDO 过流与过温保护设计，用 AI 辅助网表调参和最差角定位。团队前仿满足 PVT 指标，因组队较晚未能完成全版图。数字侧完成 128× 插值滤波链路与 FPGA 实现。</p>
+          </div>
+        </article>
+        <article class="award-row">
+          <span class="meta">SJTU</span>
+          <div>
+            <div class="award-heading">
+              <h3 data-i18n="schoolHonor">上海交通大学 C 等学业奖学金 · 优秀团员</h3>
+            </div>
+            <p data-i18n="errata">向任课教师反馈模拟集成电路课件 <strong>6 处</strong>、数字集成电路课件 <strong>3 处</strong>公式或表述问题，均获教师表扬。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="section-heading">
+        <h2 id="education-title"><span class="section-no" aria-hidden="true">03</span><span data-i18n="education">教育与技能</span></h2>
+      </div>
+      <div class="edu-grid">
+        <div class="panel study">
+          <h3 data-i18n="school">上海交通大学 · 集成电路学院</h3>
+          <div class="timeline">
+            <div>
+              <span class="meta" data-i18n="graduate">2027.09 · 预计入学</span>
+              <h4 data-i18n="degree">工学硕士（保研）</h4>
+              <p data-i18n="advisor">导师为贺光辉教授，方向为高能效智能计算芯片、硬件系统与验证。</p>
+            </div>
+            <div>
+              <span class="meta" data-i18n="undergrad">2023.09 – 2027.06 · 大四在读</span>
+              <h4 data-i18n="bachelor">工学学士 · 微电子科学与工程</h4>
+              <p data-i18n="grades">核心学积分 <strong>90.02</strong>（15/78） · GPA <strong>3.87/4.3</strong>（15/78）</p>
+              <p data-i18n="courses">模拟集成电路 <strong>94</strong> · 数字集成电路 <strong>93</strong> · 嵌入式系统 <strong>93</strong> · 数据结构 <strong>92</strong></p>
+              <p>CET-4 <strong>581</strong> · CET-6 <strong>482</strong></p>
+            </div>
+          </div>
+        </div>
+        <div class="panel stack">
+          <h3 data-i18n="tools">技术栈</h3>
+          <dl>
+            <div>
+              <dt data-i18n="stack1">AI 与数据工程</dt>
+              <dd data-i18n="stack1Details">Python · Paramiko · Codex · MiMo · 多模型蒸馏 · JSONL 结构与来源校验</dd>
+            </div>
+            <div>
+              <dt data-i18n="stack2">仿真与验证</dt>
+              <dd data-i18n="stack2Details">Spectre · gm/ID · PVT · DRC/LVS 报错分析 · CDCL · 2WL · pycosat · 留出验证与性能剖析</dd>
+            </div>
+            <div>
+              <dt data-i18n="stack3">数字设计与实现</dt>
+              <dd>Verilog · SystemVerilog · ModelSim · Vivado · Design Compiler · Cadence Innovus</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="focus" aria-labelledby="focus-title">
+      <div class="section-heading">
+        <h2 id="focus-title"><span class="section-no" aria-hidden="true">04</span><span data-i18n="focus">开源方向</span></h2>
+        <span class="event" data-i18n="event">魔搭 AI 公开赛 2027 · 拟探索方向</span>
+      </div>
+      <div class="directions">
+        <article>
+          <span class="topic">8.1</span>
+          <div>
+            <h3 data-i18n="primary">主选 · 面向 Agent 长程推理数据的工程仿真工作空间</h3>
+            <p data-i18n="primaryPlan">我想把开源仿真工程做成可重置的任务，用独立验证器识别“指标达标、约束违例”的轨迹，分别导出评测基准 Workspace2Bench 和训练数据 Workspace2Dataset。</p>
+          </div>
+        </article>
+        <article>
+          <span class="topic">4.3</span>
+          <div>
+            <h3 data-i18n="backup">备选 · 用验证约束长程 Agent 的自我改进</h3>
+            <p data-i18n="backupPlan">计划用 Verification-Gated RSI Harness 在留出任务上对照新旧策略，检查经验能否迁移。若旧能力退化，自动回退到上一个通过验证的版本。</p>
+          </div>
+        </article>
+      </div>
+      <p class="invite" data-i18n="invite">欢迎通过 <a href="https://github.com/slx202">GitHub</a> 或<a href="mailto:2273035560@qq.com">邮件</a>交流工程仿真与 Agent 验证。</p>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>© 2026 Linxiang Su (slx202)</span>
+    <span data-i18n="updated">纯静态站点 · 最后更新 2026-12</span>
+    <a href="#about" data-label="top" aria-label="返回顶部"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up"></use></svg></a>
+  </footer>
+  <div role="status" class="toast" id="toast" aria-live="polite"></div>
+</body>
+</html>
