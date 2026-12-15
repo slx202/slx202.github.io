@@ -5,7 +5,7 @@
   const en = {
     "name": "Linxiang Su",
     "print": "Print CV",
-    "status": "SJTU IC · Incoming M.Eng. with Prof. Guanghui He · Sole student owner of an ongoing chip tape-out (expected Mar 2027)",
+    "status": "SJTU IC · Incoming M.Eng., Prof. Guanghui He’s Group · Sole student owner of an ongoing chip tape-out (expected Mar 2027)",
     "bioStudy": "I’m a senior in Shanghai Jiao Tong University’s School of Integrated Circuits, focused on <strong>circuit simulation and hardware verification</strong>.",
     "bioWork": "I turn missed constraints and failures in analog IC and SAT experiments into tests for a <strong>local verification harness</strong>.",
     "bioGoal": "I’m exploring how to make these experiments <strong>replayable tasks for long-horizon agents</strong>, with evidence for each decision.",
@@ -30,7 +30,7 @@
     "chip": "Chip tape-out project in Prof. Guanghui He’s group (Sole Student Owner)",
     "ongoing": "Ongoing · Sole Owner",
     "chipDate": "Sep 2026 – present",
-    "chipSummary": "Under Prof. Guanghui He’s supervision, I serve as the <strong>sole student owner</strong> driving an ongoing chip tape-out expected to deliver in <strong>March 2027</strong>—owning end-to-end engineering verification and translating hardware sign-off discipline into AI verification harnesses.",
+    "chipSummary": "Supervised by Zihan Wu in Prof. Guanghui He’s group, I serve as the <strong>sole student owner</strong> driving an ongoing chip tape-out expected to deliver in <strong>March 2027</strong>—owning end-to-end engineering verification and translating hardware sign-off discipline into AI verification harnesses.",
     "filters": "Filter projects by topic",
     "analogDate": "Mar 2026 – present",
     "analog": "AI-assisted analog IC simulation and a local verification harness",
