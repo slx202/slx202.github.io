@@ -60,6 +60,11 @@
     "role2": "I worked on LDO overcurrent and thermal protection, AI-assisted tuning and PVT checks. Our 3.3 V to 1.8 V design met pre-layout targets. A late start left layout incomplete. I implemented the 128× FPGA filter.",
     "schoolHonor": "SJTU Academic Scholarship (Class C) · Outstanding Youth League Member",
     "errata": "Faculty commended me for flagging <strong>six</strong> errors in Analog IC course materials and <strong>three</strong> in Digital ICs.",
+    "cert1": "First Prize Certificate",
+    "cert2": "AI Rising Star Certificate",
+    "cert3": "Class-C Scholarship",
+    "cert4": "Outstanding League Member",
+    "closeCert": "Close certificate preview",
     "education": "Education & Skills",
     "school": "Shanghai Jiao Tong University · School of Integrated Circuits",
     "graduate": "Sep 2027 · Incoming",
@@ -242,6 +247,25 @@
       copy.classList.remove('copied');
     }, success ? 1800 : 4000);
   });
+
+  const lightbox = find('#lightbox');
+  const lightboxImg = find('#lightbox-img');
+  const lightboxTitle = find('#lightbox-title');
+  const lightboxClose = find('#lightbox-close');
+  if (lightbox && lightbox.showModal) {
+    all('[data-cert]').forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
+      const label = link.querySelector('.cert-label');
+      lightboxImg.src = link.getAttribute('href');
+      lightboxImg.alt = label ? label.textContent : '';
+      lightboxTitle.textContent = label ? label.textContent : '';
+      lightbox.showModal();
+    }));
+    lightboxClose.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+  }
 
   try { if (localStorage.getItem('slx.lang') === 'en') locale = 'en'; } catch { /* Default to Chinese. */ }
   root.classList.add('ready');
